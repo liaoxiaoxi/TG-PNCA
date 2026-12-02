@@ -42,7 +42,7 @@ TGF-PNCA_AAAI_Code/
 ├── plot_image_conditioned_programs.py
 ├── plot_epe_convergence.py
 ├── compute_efficiency.py
-└── run_aaai_experiments.sh          # Compact example pipeline
+└── run_experiments.sh          # Compact example pipeline
 ```
 
 Root-level scripts are the recommended entry points. The corresponding files under `scripts/` provide the same functionality for users who prefer a package-style layout.
@@ -570,7 +570,7 @@ export TARGET_TEST=data/llvip/test
 export YOLOV8_SPEC=configs/evaluator_specs/final/llvip_yolov8.json
 export YOLOV5_SPEC=configs/evaluator_specs/final/llvip_yolov5.json
 
-bash run_aaai_experiments.sh
+bash run_experiments.sh
 ```
 
 The shell script is intentionally minimal and executes one example run. Follow Section 12 for the manuscript's repeated-run protocol. The explicit commands in this README should be used when reproducing development splits, evaluator training, segmentation experiments, ablations, or analysis figures.
