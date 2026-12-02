@@ -11,7 +11,7 @@ The implementation follows the three-stage pipeline described in the paper:
 ## 1. Repository Structure
 
 ```text
-TGF-PNCA_AAAI_Code/
+TGF-PNCA_Code/
 ├── tgfpnca/                         # Reusable model, policy, loss, reward, search, and data code
 ├── configs/
 │   ├── paper_defaults.yaml          # Final model and experiment settings
