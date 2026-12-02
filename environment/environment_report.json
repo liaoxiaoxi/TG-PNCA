@@ -1,0 +1,71 @@
+{
+  "report_type": "experiment_environment",
+  "python": "3.10.13",
+  "operating_system": "Ubuntu 22.04.4 LTS",
+  "kernel": "5.15.0-116-generic",
+  "architecture": "x86_64",
+  "cpu": {
+    "model": "Intel(R) Xeon(R) Platinum 8481C",
+    "logical_cores_visible": 25
+  },
+  "memory": {
+    "system_memory_gib_visible": 90.0
+  },
+  "gpu": {
+    "model": "NVIDIA GeForce RTX 4090",
+    "memory_gib": 24.0,
+    "compute_capability": "8.9",
+    "driver": "535.183.01"
+  },
+  "cuda": {
+    "runtime_used_by_pytorch": "11.8",
+    "cudnn": "8.9.7"
+  },
+  "software": {
+    "torch": "2.1.2+cu118",
+    "torchvision": "0.16.2+cu118",
+    "numpy": "1.26.4",
+    "opencv-python": "4.10.0.84",
+    "scipy": "1.11.4",
+    "scikit-image": "0.22.0",
+    "Pillow": "10.3.0",
+    "tqdm": "4.66.4",
+    "matplotlib": "3.8.2",
+    "PyYAML": "6.0.1",
+    "einops": "0.7.0",
+    "imageio": "2.34.0",
+    "thop": "0.1.1.post2209072238",
+    "ultralytics": "8.2.103",
+    "mmengine": "0.10.5",
+    "mmcv": "2.1.0",
+    "mmsegmentation": "1.2.2",
+    "timm": "0.9.16",
+    "pycocotools": "2.0.7",
+    "terminaltables": "3.1.10",
+    "addict": "2.4.0",
+    "yapf": "0.40.2",
+    "prettytable": "3.10.0"
+  },
+  "external_implementations": {
+    "YOLOv5": "official Ultralytics YOLOv5 v7.0 release",
+    "YOLOv8_and_RT-DETR": "Ultralytics 8.2.103",
+    "MMSegmentation": "OpenMMLab MMSegmentation 1.2.2"
+  },
+  "randomness": {
+    "default_seed": 123,
+    "epe_convergence_seeds": [
+      123,
+      456,
+      789
+    ],
+    "torch_deterministic_algorithms_enabled": false,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "privacy": {
+    "hostname_included": false,
+    "username_included": false,
+    "absolute_paths_included": false,
+    "gpu_uuid_included": false
+  }
+}

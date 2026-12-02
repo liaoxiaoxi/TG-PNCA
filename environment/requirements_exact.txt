@@ -1,0 +1,24 @@
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.1.2+cu118
+torchvision==0.16.2+cu118
+numpy==1.26.4
+opencv-python==4.10.0.84
+scipy==1.11.4
+scikit-image==0.22.0
+Pillow==10.3.0
+tqdm==4.66.4
+matplotlib==3.8.2
+PyYAML==6.0.1
+einops==0.7.0
+imageio==2.34.0
+thop==0.1.1.post2209072238
+ultralytics==8.2.103
+mmengine==0.10.5
+mmcv==2.1.0
+mmsegmentation==1.2.2
+timm==0.9.16
+pycocotools==2.0.7
+terminaltables==3.1.10
+addict==2.4.0
+yapf==0.40.2
+prettytable==3.10.0
