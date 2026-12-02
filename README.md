@@ -8,8 +8,6 @@ The implementation follows the three-stage pipeline described in the paper:
 2. **Evaluator-Guided Program Exploration (EPE)** on each target training pair with frozen downstream evaluators.
 3. **Program Policy Learning (PPL)** to predict an image-conditioned hard program without online search or downstream evaluators at inference.
 
-The package is anonymized. Public datasets and pretrained evaluator weights are not redistributed; they must be obtained from their original sources and prepared using the scripts described below.
-
 ## 1. Repository Structure
 
 ```text
