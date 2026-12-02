@@ -27,10 +27,10 @@ TGF-PNCA_AAAI_Code/
 ├── environment/                     # Exact environment report and package versions
 ├── prepare_irvis_dataset.py         # Generic public-dataset conversion script
 ├── prepare_visible_evaluator_data.py# Visible-only downstream-evaluator data preparation
-├── stage0_pretrain_nca_aaai.py      # Stage 0: task-agnostic PNCA pretraining
-├── stage1_collect_programs_aaai.py  # Stage 1: EPE
-├── stage2_train_policy_prog_fixed_aaai.py # Stage 2: PPL
-├── oneshot_eval_prog_aaai.py        # Base/fixed/PPL fusion inference
+├── stage0_pretrain_nca.py      # Stage 0: task-agnostic PNCA pretraining
+├── stage1_collect_programs.py  # Stage 1: EPE
+├── stage2_train_policy_prog_fixed.py # Stage 2: PPL
+├── oneshot_eval_prog.py        # Base/fixed/PPL fusion inference
 ├── evaluate_detection.py
 ├── evaluate_segmentation.py
 ├── evaluate_fusion.py
@@ -266,7 +266,7 @@ The paper pretrains the PNCA fusion backbone once on the MSRS and M3FD training 
 ### Development run
 
 ```bash
-python stage0_pretrain_nca_aaai.py \
+python stage0_pretrain_nca.py \
   --train_roots data/msrs/train data/m3fd/train \
   --split_files \
     data_splits/final/msrs_seg_90_10.json \
@@ -284,7 +284,7 @@ python stage0_pretrain_nca_aaai.py \
 ### Final full-training run
 
 ```bash
-python stage0_pretrain_nca_aaai.py \
+python stage0_pretrain_nca.py \
   --train_roots data/msrs/train data/m3fd/train \
   --phase full \
   --output_dir outputs/stage0_full \
@@ -309,7 +309,7 @@ outputs/stage0_full/train_config.json
 EPE is run independently for each target training pair. The example below uses the YOLOv8 and YOLOv5 ensemble for LLVIP detection.
 
 ```bash
-python stage1_collect_programs_aaai.py \
+python stage1_collect_programs.py \
   --task detection \
   --data_root data/llvip/train \
   --split_file data_splits/final/llvip_det_90_10.json \
@@ -334,7 +334,7 @@ python stage1_collect_programs_aaai.py \
 For segmentation, replace the evaluator arguments with matching MMSegmentation configurations and checkpoints:
 
 ```bash
-python stage1_collect_programs_aaai.py \
+python stage1_collect_programs.py \
   --task segmentation \
   --data_root data/fmb/train \
   --split_file data_splits/final/fmb_seg_90_10.json \
@@ -358,7 +358,7 @@ Replace wildcard checkpoint names with the exact produced paths before running.
 ## 7. Stage 2: Program Policy Learning
 
 ```bash
-python stage2_train_policy_prog_fixed_aaai.py \
+python stage2_train_policy_prog_fixed.py \
   --data_root data/llvip/train \
   --epe_json outputs/llvip/epe_records.json \
   --phase full \
@@ -387,7 +387,7 @@ outputs/llvip/ppl/train_config.json
 ### Image-conditioned PPL program
 
 ```bash
-python oneshot_eval_prog_aaai.py \
+python oneshot_eval_prog.py \
   --data_root data/llvip/test \
   --fusion_checkpoint outputs/stage0_full/stage0_final.pt \
   --mode ppl \
@@ -400,7 +400,7 @@ python oneshot_eval_prog_aaai.py \
 ### Task-agnostic base program
 
 ```bash
-python oneshot_eval_prog_aaai.py \
+python oneshot_eval_prog.py \
   --data_root data/llvip/test \
   --fusion_checkpoint outputs/stage0_full/stage0_final.pt \
   --mode base \
@@ -411,7 +411,7 @@ python oneshot_eval_prog_aaai.py \
 ### Shuffled program-order ablation
 
 ```bash
-python oneshot_eval_prog_aaai.py \
+python oneshot_eval_prog.py \
   --data_root data/llvip/test \
   --fusion_checkpoint outputs/stage0_full/stage0_final.pt \
   --mode ppl \
