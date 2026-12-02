@@ -1,0 +1,80 @@
+# Reporting metadata aligned with the current manuscript.
+# This file is not a batch-execution configuration or a substitute for run logs.
+default_seed: 123
+default_seed_scope: single_run_examples
+development_split_seed: 123
+reported_run_seeds: null
+seed_list_status: not_included_in_this_package
+seed_list_note: Recover the actual 15 run seeds from the original experiment records
+  for an exact seed-matched reproduction. Do not infer them from default_seed.
+
+reporting:
+  performance_aggregation: compute_metrics_per_run_then_average
+  standard_deviation: sample_standard_deviation_across_runs
+  standard_deviation_ddof: 1
+  entries_without_standard_deviation: mean_only
+  qualitative_figures: individual_outputs_not_averaged_images
+  official_test_usage: final_evaluation_only
+
+full_method_protocol:
+  runs_per_setting: 15
+  repeat_per_run:
+  - EPE_search
+  - PPL_training_from_scratch
+  - evaluation_on_the_fixed_test_split
+  held_fixed_across_runs:
+  - pretrained_PNCA_backbone
+  - frozen_evaluator_checkpoints
+  - development_split
+  - final_test_split
+  comparator_protocol: Each comparator or ablation follows its own training or
+    adaptation procedure.
+
+reported_results:
+  main_sota_comparisons:
+    runs_per_method_dataset: 15
+    aggregation: mean_of_per_run_metrics
+  component_ablations:
+    runs_per_variant_dataset: 15
+    aggregation: mean_of_per_run_metrics
+  parameter_sensitivity:
+    runs_per_setting: 15
+    aggregation: mean_of_per_run_metrics
+  program_dependency_and_order:
+    runs_per_variant: 15
+    aggregation: mean_of_per_run_metrics
+  cross_evaluator_generalization:
+    runs_per_setting: 15
+    aggregation: mean_of_per_run_metrics
+  perturbation_robustness:
+    runs_per_setting: 15
+    aggregation: mean_of_per_run_metrics
+  action_and_program_analysis:
+    runs: 15
+    aggregation: full_test_set_statistics_per_run_then_average
+    qualitative_outputs: representative_individual_run
+  archive_agreement:
+    runs: 15
+    aggregation: statistics_over_training_pairs_per_run_then_average
+    reward_gap: best_archived_reward_minus_PPL_program_reward
+  adaptation_data_size:
+    runs_per_dataset_pair_count_variant: 15
+    aggregation: mean_of_per_run_metrics
+  epe_convergence:
+    runs: 15
+    repeat: EPE_only
+    PPL_enabled: false
+    program_selection: highest_mean_reward_on_target_training_split
+    test_program: one_selected_program_for_all_test_samples_within_each_run
+    candidates_per_training_pair_per_iteration: 300
+    iteration_counts: [3, 6, 9, 11, 13, 15]
+    selected_iterations: 11
+    aggregation: mean_and_sample_standard_deviation
+  controller_comparison:
+    runs_per_controller_dataset: 15
+    aggregation: mean_and_sample_standard_deviation
+    main_paper_table: 9
+    supplementary_LLVIP_table: S11
+    supplementary_LLVIP_reuses_main_paper_runs: true
+    baseline_code_note: Dedicated continuous-mixture and direct-discrete controller
+      training entry points are not included in this package.

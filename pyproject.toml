@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tgfpnca"
+version = "1.0.0"
+description = "Anonymous reproducibility package for task-guided programmed NCA fusion"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "numpy==1.26.4",
+  "opencv-python==4.10.0.84",
+  "scipy==1.11.4",
+  "scikit-image==0.22.0",
+  "tqdm==4.66.4",
+  "matplotlib==3.8.2",
+  "PyYAML==6.0.1",
+  "einops==0.7.0",
+  "imageio==2.34.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["tgfpnca*"]

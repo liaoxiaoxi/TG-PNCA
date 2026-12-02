@@ -1,0 +1,5 @@
+{
+  "Base program": "outputs/fused/base",
+  "Single evaluator": "outputs/fused/single_evaluator",
+  "Evaluator ensemble": "outputs/fused/evaluator_ensemble"
+}

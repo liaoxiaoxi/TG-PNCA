@@ -1,0 +1,17 @@
+{
+  "6": {
+    "fusion_checkpoint": "outputs/T6/stage0_final.pt",
+    "ppl_checkpoint": "outputs/T6/ppl_final.pt",
+    "base_channels": 48
+  },
+  "8": {
+    "fusion_checkpoint": "outputs/T8/stage0_final.pt",
+    "ppl_checkpoint": "outputs/T8/ppl_final.pt",
+    "base_channels": 48
+  },
+  "10": {
+    "fusion_checkpoint": "outputs/T10/stage0_final.pt",
+    "ppl_checkpoint": "outputs/T10/ppl_final.pt",
+    "base_channels": 48
+  }
+}

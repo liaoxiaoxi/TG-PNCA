@@ -1,0 +1,13 @@
+unit_of_analysis: per_image
+primary_test: paired_Wilcoxon_signed_rank
+alternative: greater
+multiple_comparison_correction: Holm
+alpha: 0.05
+reported_fields:
+  - matched_pairs
+  - reference_mean
+  - comparison_mean
+  - mean_difference
+  - p_value
+  - holm_adjusted_p_value
+  - rank_biserial_effect_size

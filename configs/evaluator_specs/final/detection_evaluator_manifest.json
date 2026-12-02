@@ -1,0 +1,24 @@
+{
+  "detection": {
+    "m3fd": {
+      "yolov8": "configs/evaluator_specs/final/m3fd_yolov8.json",
+      "yolov5": "configs/evaluator_specs/final/m3fd_yolov5.json",
+      "rtdetr": "configs/evaluator_specs/final/m3fd_rtdetr.json"
+    },
+    "llvip": {
+      "yolov8": "configs/evaluator_specs/final/llvip_yolov8.json",
+      "yolov5": "configs/evaluator_specs/final/llvip_yolov5.json",
+      "rtdetr": "configs/evaluator_specs/final/llvip_rtdetr.json"
+    },
+    "multispectral": {
+      "yolov8": "configs/evaluator_specs/final/multispectral_yolov8.json",
+      "yolov5": "configs/evaluator_specs/final/multispectral_yolov5.json",
+      "rtdetr": "configs/evaluator_specs/final/multispectral_rtdetr.json"
+    },
+    "msrs_det": {
+      "yolov8": "configs/evaluator_specs/final/msrs_det_yolov8.json",
+      "yolov5": "configs/evaluator_specs/final/msrs_det_yolov5.json",
+      "rtdetr": "configs/evaluator_specs/final/msrs_det_rtdetr.json"
+    }
+  }
+}

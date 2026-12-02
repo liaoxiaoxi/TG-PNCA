@@ -1,0 +1,12 @@
+{
+  "dataset": "llvip",
+  "role": "unseen_test_evaluator_only",
+  "training_input": "visible",
+  "training_split": "target_training_split",
+  "backend": "rtdetr",
+  "weight": "outputs/evaluators/llvip_rtdetr_visible/weights/best.pt",
+  "imgsz": 640,
+  "max_det": 300,
+  "confidence_threshold": 0.25,
+  "seed": 123
+}

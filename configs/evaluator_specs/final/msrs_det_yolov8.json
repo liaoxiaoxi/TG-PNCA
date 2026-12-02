@@ -1,0 +1,12 @@
+{
+  "dataset": "msrs_det",
+  "role": "reward_evaluator_and_test_evaluator",
+  "training_input": "visible",
+  "training_split": "target_training_split",
+  "backend": "ultralytics",
+  "weight": "outputs/evaluators/msrs_det_yolov8_visible/weights/best.pt",
+  "imgsz": 640,
+  "max_det": 300,
+  "confidence_threshold": 0.25,
+  "seed": 123
+}

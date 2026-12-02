@@ -1,0 +1,13 @@
+{
+  "dataset": "m3fd",
+  "role": "ensemble_reward_evaluator_and_alternative_test_evaluator",
+  "training_input": "visible",
+  "training_split": "target_training_split",
+  "backend": "yolov5",
+  "weight": "outputs/evaluators/m3fd_yolov5_visible/weights/best.pt",
+  "imgsz": 640,
+  "max_det": 300,
+  "confidence_threshold": 0.25,
+  "seed": 123,
+  "repo": "third_party/yolov5"
+}

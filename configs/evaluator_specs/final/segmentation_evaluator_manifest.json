@@ -1,0 +1,36 @@
+{
+  "fmb": {
+    "segformer": {
+      "config": "configs/mmseg/final/segformer_fmb.py",
+      "checkpoint": "outputs/evaluators/fmb_segformer_visible/best_mIoU_iter_80000.pth",
+      "role": "reward_and_test"
+    },
+    "deeplabv3plus": {
+      "config": "configs/mmseg/final/deeplabv3plus_fmb.py",
+      "checkpoint": "outputs/evaluators/fmb_deeplabv3plus_visible/best_mIoU_iter_80000.pth",
+      "role": "ensemble_and_alternative_test"
+    },
+    "mask2former": {
+      "config": "configs/mmseg/final/mask2former_fmb.py",
+      "checkpoint": "outputs/evaluators/fmb_mask2former_visible/best_mIoU_iter_80000.pth",
+      "role": "unseen_test_only"
+    }
+  },
+  "msrs": {
+    "segformer": {
+      "config": "configs/mmseg/final/segformer_msrs.py",
+      "checkpoint": "outputs/evaluators/msrs_segformer_visible/best_mIoU_iter_80000.pth",
+      "role": "reward_and_test"
+    },
+    "deeplabv3plus": {
+      "config": "configs/mmseg/final/deeplabv3plus_msrs.py",
+      "checkpoint": "outputs/evaluators/msrs_deeplabv3plus_visible/best_mIoU_iter_80000.pth",
+      "role": "ensemble_and_alternative_test"
+    },
+    "mask2former": {
+      "config": "configs/mmseg/final/mask2former_msrs.py",
+      "checkpoint": "outputs/evaluators/msrs_mask2former_visible/best_mIoU_iter_80000.pth",
+      "role": "unseen_test_only"
+    }
+  }
+}

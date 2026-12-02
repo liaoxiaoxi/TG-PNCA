@@ -1,0 +1,67 @@
+development_protocol:
+  validation_fraction: 0.1
+  split_seed: 123
+  selection_criterion: best downstream validation mAP for detection or mIoU for segmentation;
+    ties resolved by lower computation
+  final_training: rerun EPE and PPL on the complete original training split after
+    settings are fixed
+  official_test_usage: final evaluation only
+ranges:
+  action_space_size_K:
+    values:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    selected: 6
+  program_length_T:
+    values:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    selected: 8
+  dynamic_residual_bases_M:
+    values:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    selected: 4
+  EPE_iterations:
+    values:
+    - 3
+    - 6
+    - 9
+    - 11
+    - 13
+    - 15
+    selected: 11
+  EPE_candidates_per_iteration:
+    values:
+    - 300
+    selected: 300
+  elite_fraction:
+    values:
+    - 0.2
+    selected: 0.2
+  archive_size_J:
+    values:
+    - 60
+    selected: 60

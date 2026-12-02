@@ -1,0 +1,73 @@
+model:
+  state_ch: 32
+  hidden_ch: 64
+  action_emb_dim: 24
+  K: 6
+  T: 8
+  M: 4
+  clamp_output_to_unit_interval: true
+  use_state: true
+  use_acfc: true
+  shared_asrh: false
+  use_sgr: true
+  use_drb: true
+  uniform_basis_weights: false
+  use_spatial_gate: true
+  use_basis_action_embedding: true
+
+stage0:
+  resize: 256
+  batch_size: 16
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  warmup_epochs: 10
+  training_epochs_after_warmup: 220
+  program_temperature: 1.0
+  loss_weights:
+    intensity: 1.0
+    gradient: 1.0
+    ssim: 0.2
+    total_variation: 0.02
+
+EPE:
+  iterations: 11
+  candidates_per_iteration: 300
+  elite_fraction: 0.2
+  elite_count: 60
+  archive_size: 60
+  detection_confidence_threshold: 0.25
+  matching_iou_threshold: 0.5
+  evaluator_disagreement_weight: 0.05
+  search_mode: bigram
+
+PPL:
+  epochs: 1000
+  batch_size: 16
+  optimizer: AdamW
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  archive_size: 60
+  reward_temperature: null
+  lambda_soft: 1.0
+  lambda_best: 0.5
+  lambda_entropy: 0.01
+  input: [IR, VIS, VIS-minus-IR]
+
+validation:
+  fraction: 0.10
+  seed: 123
+  official_test_used_for_selection: false
+
+evaluation:
+  metric_scale: percentage
+  detection_map_iou_thresholds: [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]
+  detection_ap_interpolation_points: 101
+
+compute:
+  resolution: 256
+  manuscript_value_approx: 20.6
+  manuscript_unit: GFLOPs
+  counting_convention: one_multiply_accumulate_counted_as_one_FLOP
+  counted_modules: [Conv2d, Linear]
+  excluded_operations: [normalization, activation, pooling, softmax, indexing, elementwise]
