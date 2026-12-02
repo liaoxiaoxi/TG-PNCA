@@ -589,6 +589,41 @@ Paths in the supplied evaluator JSON files are relative examples matching the re
 
 This package includes the PNCA, EPE, and PPL implementations and the experiment utilities listed above. It does not include dedicated training entry points for the continuous-mixture and direct-discrete controller baselines in main-paper Table 9 and supplementary Table S11. Their protocol is described in supplementary Section S3.7; including their run counts in the reporting manifest does not indicate that those baseline implementations are bundled.
 
-## 16. License
+## Dataset Download
 
-The source code in this package is released under the included MIT License. Public datasets, pretrained models, and third-party repositories remain subject to their own licenses.
+The five datasets used in this work are publicly available. Their original release pages are listed below.
+
+### MSRS
+
+MSRS provides paired infrared and visible road-scene images with semantic annotations for image fusion and downstream perception.
+
+- [MSRS GitHub](https://github.com/Linfeng-Tang/MSRS)
+
+### M3FD
+
+M3FD provides infrared and visible images from diverse scenarios, together with object detection annotations.
+
+- [M3FD / TarDAL GitHub](https://github.com/JinyuanLiu-CV/TarDAL)
+
+### LLVIP
+
+LLVIP is a visible-infrared paired dataset for low-light vision, including pedestrian detection and image fusion.
+
+- [LLVIP GitHub](https://github.com/bupt-ai-cz/LLVIP)
+
+### FMB
+
+FMB is a full-time multimodal benchmark for infrared-visible image fusion and semantic segmentation.
+
+- [FMB / SegMiF GitHub](https://github.com/JinyuanLiu-CV/SegMiF)
+
+### Multispectral
+
+The Multispectral Object Detection dataset provides multispectral traffic-scene images and object annotations for autonomous driving research.
+
+- [Multispectral Object Detection Dataset](https://www.mi.t.u-tokyo.ac.jp/projects/mil_multispectral/index.html)
+
+## Contact
+
+Contact [2481177956@qq.com](mailto:2481177956@qq.com) if you have any questions.
+
